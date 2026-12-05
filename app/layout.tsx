@@ -4,7 +4,7 @@ import "./globals.css";
 import { headers } from "next/headers";
 import { getDomainConfig } from "@/lib/domain-config";
 import { getCanonicalUrl, getRequestOrigin } from "@/lib/site-url";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import {
   AGENT_PHOTO_ALT,
