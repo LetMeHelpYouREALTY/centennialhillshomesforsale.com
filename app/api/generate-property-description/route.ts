@@ -1,17 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
-import OpenAI from "openai";
-
-const openrouter = new OpenAI({
-  apiKey: process.env.OPENROUTER_API_KEY,
-  baseURL: "https://openrouter.ai/api/v1",
-});
+import { getOpenRouterClient } from "@/lib/openrouter-client";
 
 export async function POST(request: NextRequest) {
   try {
     const { propertyDetails } = await request.json();
 
     if (!propertyDetails) {
-      return NextResponse.json({ error: "Property details are required" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Property details are required" },
+        { status: 400 },
+      );
     }
 
     if (!process.env.OPENROUTER_API_KEY) {
@@ -20,6 +18,8 @@ export async function POST(request: NextRequest) {
         { status: 500 },
       );
     }
+
+    const openrouter = getOpenRouterClient();
 
     const prompt = `Generate a compelling, SEO-friendly property description for a real estate listing in Las Vegas or Henderson, Nevada. 
 
@@ -36,7 +36,7 @@ Requirements:
 - Write 2-3 engaging paragraphs (150-250 words)
 - Highlight key features and benefits
 - Use natural, appealing language
-- Include location benefits (proximity to amenities, schools, etc.)
+- Include location benefits (commute times, named amenities, square footage)—avoid school-quality or “safe neighborhood” claims
 - Make it compelling for potential buyers
 - Keep it professional and accurate`;
 
