@@ -622,8 +622,9 @@ export default async function MarketInsightsPage() {
                       aria-hidden="true"
                     />
                     <span>
-                      <strong>Pair the California sale:</strong> MLS syndication and a CMA they can match against their sale.
-                      I will not invent an inbound-buyer share.
+                      <strong>Pair the California sale:</strong> MLS syndication
+                      and a CMA they can match against their sale. I will not
+                      invent an inbound-buyer share.
                     </span>
                   </li>
                   <li className="flex items-start">
@@ -649,8 +650,9 @@ export default async function MarketInsightsPage() {
                 "Listing medians and commute maps beat a forecast. Tech
                 employers, California inbound buyers, and village-level
                 inventory show up on the CMA. I will not pick which
-                neighborhoods will outperform. As a REALTOR® in real estate since 1983, I pull
-                the live file for the ZIP you named — not a recycled headline."
+                neighborhoods will outperform. As a REALTOR® in real estate
+                since 1983, I pull the live file for the ZIP you named — not a
+                recycled headline."
               </blockquote>
               <cite className="text-slate-300 font-semibold">
                 — Dr. Jan Duffy, REALTOR®

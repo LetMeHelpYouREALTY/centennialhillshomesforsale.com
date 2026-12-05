@@ -70,8 +70,9 @@ export default function WhyChooseUs() {
             How I actually work a file
           </SectionHeading>
           <p className="mx-auto max-w-3xl text-pretty text-xl text-slate-600">
-            Dr. Jan Duffy, REALTOR® — Centennial Hills, Summerlin (89138), Henderson, and 55+ campuses such as Siena.
-            Call or email the client line.
+            Dr. Jan Duffy, REALTOR® — Centennial Hills, Summerlin (89138),
+            Henderson, and 55+ campuses such as Siena. Call or email the client
+            line.
           </p>
         </div>
 

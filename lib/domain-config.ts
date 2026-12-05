@@ -681,8 +681,7 @@ export const DEFAULT_CONFIG: DomainConfig = {
   domain: "default",
   neighborhood: "Las Vegas",
   tagline: "Las Vegas Homes for Sale",
-  description:
-    "Search Las Vegas homes for sale. Live MLS with Dr. Jan Duffy.",
+  description: "Search Las Vegas homes for sale. Live MLS with Dr. Jan Duffy.",
   heroHeadline: "Las Vegas Homes for Sale",
   heroSubheadline:
     "Live MLS and a written plan from Dr. Jan Duffy — in real estate since 1983.",

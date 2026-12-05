@@ -182,8 +182,8 @@ export default function NeighborhoodGuide({
             </h1>
             <p className="mb-6 text-pretty text-lg text-slate-600">{intro}</p>
             <p className="mb-10 text-sm text-slate-600">
-              ZIP {zipCodes.join(", ")} · {city}, NV · Dr. Jan Duffy, REALTOR® ·{" "}
-              {OFFICE_HOURS.display} ·{" "}
+              ZIP {zipCodes.join(", ")} · {city}, NV · Dr. Jan Duffy, REALTOR®
+              · {OFFICE_HOURS.display} ·{" "}
               <a href={CTA_TEL} className={TEXT_LINK_CLASS}>
                 {CTA_PHONE}
               </a>{" "}
