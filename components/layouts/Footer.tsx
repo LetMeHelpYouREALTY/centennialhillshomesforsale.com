@@ -37,8 +37,9 @@ export default function Footer() {
               Dr. Jan Duffy, REALTOR®
             </h2>
             <p className="mb-4 text-pretty text-sm text-slate-300">
-              Las Vegas, Henderson, Summerlin (including 89138), and 55+
-              campuses such as Siena. In real estate since 1983.
+              Centennial Hills Real Estate | Homes by Dr. Jan Duffy — northwest
+              Las Vegas including 89144 GBP, 89138, and 55+ campuses such as
+              Siena. In real estate since 1983.
             </p>
             <div className="flex space-x-4">
               <a

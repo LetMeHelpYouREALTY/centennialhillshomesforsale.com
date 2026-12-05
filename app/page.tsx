@@ -9,17 +9,14 @@ import { PageCTA } from "@/components/shared/PageCTA";
 import { VisitOffice } from "@/components/shared/VisitOffice";
 import { Mail, Phone } from "lucide-react";
 import { getPageDomainConfig } from "@/lib/get-domain-config";
-import { getCanonicalUrl, getRequestOrigin } from "@/lib/site-url";
+import { getCanonicalUrl } from "@/lib/site-url";
 import { AgentPhoto } from "@/components/shared/AgentPhoto";
-import { AGENT_PHOTO_PATH } from "@/lib/brand-assets";
 import {
   CTA_PHONE,
-  CTA_PHONE_E164,
   CTA_TEL,
   AGENT_EMAIL,
   AGENT_EMAIL_MAILTO,
   OFFICE_NAP,
-  OFFICE_POSTAL_ADDRESS,
   TEXT_LINK_CLASS,
 } from "@/lib/contact";
 import { withShareImage } from "@/lib/page-seo";
@@ -30,6 +27,9 @@ import { MlsSearchForm } from "@/components/search/MlsSearchForm";
 import { GuideLeadForm } from "@/components/forms/GuideLeadForm";
 import SchemaScript from "@/components/SchemaScript";
 import { generateWebPageSchema } from "@/lib/schema";
+import AeoLeadAnswer from "@/components/AeoLeadAnswer";
+import HyperlocalProofSection from "@/components/sections/HyperlocalProof";
+import { siteConfig } from "@/lib/site-config";
 import {
   formatUsd,
   LISTING_MEDIANS_USD,
@@ -42,10 +42,10 @@ export async function generateMetadata(): Promise<Metadata> {
     {
       title: {
         absolute:
-          "Centennial Hills Homes for Sale | 89149 Las Vegas | Dr. Jan Duffy",
+          "Centennial Hills Real Estate | Homes by Dr. Jan Duffy | 89144",
       },
       description:
-        "Centennial Hills homes for sale in northwest Las Vegas (89149, 89131, 89143). Search current listings with Dr. Jan Duffy. Call (702) 222-1964 or email homes@heyberkshire.com.",
+        "Centennial Hills Real Estate | Homes by Dr. Jan Duffy — verified GBP at 1490 Center Crossing Rd, Las Vegas, NV 89144. Live MLS for Centennial Hills. Call (702) 222-1964 or email homes@heyberkshire.com.",
       keywords: [
         "centennial hills real estate",
         "centennial hills las vegas real estate",
@@ -53,6 +53,7 @@ export async function generateMetadata(): Promise<Metadata> {
         "homes for sale in centennial hills",
         "centennial hills homes for sale",
         "centennial hills town center nv real estate",
+        "89144 las vegas real estate",
       ],
     },
     PAGE_HERO_IMAGES.homepage,
@@ -136,29 +137,7 @@ const communities: HomeCommunityCard[] = [
 
 export default async function Home() {
   const config = await getPageDomainConfig();
-  const origin = getRequestOrigin();
   const canonical = getCanonicalUrl("/");
-
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    name: "Dr. Jan Duffy - Centennial Hills Real Estate",
-    url: canonical,
-    telephone: CTA_PHONE_E164,
-    email: AGENT_EMAIL,
-    image: `${origin}${AGENT_PHOTO_PATH}`,
-    address: OFFICE_POSTAL_ADDRESS,
-    areaServed: [
-      "Centennial Hills",
-      "Las Vegas",
-      "Summerlin",
-      "Summerlin West",
-      "89138",
-      "Henderson",
-      "Inspirada",
-      "Siena",
-    ],
-  };
 
   return (
     <>
@@ -166,15 +145,10 @@ export default async function Home() {
       <SchemaScript
         id="webpage-schema"
         schema={generateWebPageSchema({
-          name: "Centennial Hills Homes for Sale",
-          description:
-            "Centennial Hills homes for sale in northwest Las Vegas (89149, 89131, 89143). Search current listings with Dr. Jan Duffy. Call (702) 222-1964 or email homes@heyberkshire.com.",
+          name: siteConfig.brandLine,
+          description: siteConfig.description,
           url: canonical,
         })}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
       />
       <div>
         <section className="relative overflow-hidden bg-slate-900 py-24 text-white md:py-32">
@@ -187,17 +161,19 @@ export default async function Home() {
             className="object-cover opacity-40"
           />
           <div className="container relative z-10 mx-auto px-4 text-center">
-            {config.ctaBadge && (
-              <span className="mb-6 inline-block rounded-full bg-blue-600 px-4 py-1 text-sm font-semibold text-white">
-                {config.ctaBadge}
-              </span>
-            )}
+            <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-blue-100 md:text-base">
+              Centennial Hills Real Estate · Homes by Dr. Jan Duffy
+            </p>
             <h1 className="mb-6 text-balance text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
               Centennial Hills Homes for Sale
             </h1>
-            <p className="mx-auto mb-10 max-w-3xl text-pretty text-xl text-white md:text-2xl">
-              Northwest Las Vegas listings in 89149, 89131, and 89143 — written
-              for this site, not copied from another domain.
+            <p
+              data-aeo-answer
+              className="mx-auto mb-10 max-w-3xl text-pretty text-xl text-white md:text-2xl"
+            >
+              Verified GBP at 1490 Center Crossing Rd, Las Vegas, NV 89144.
+              Dr. Jan Duffy pulls live Centennial Hills MLS—not Sun City
+              Summerlin golf copy.
             </p>
 
             <section className="mb-8" aria-labelledby="home-mls-heading">
@@ -221,8 +197,8 @@ export default async function Home() {
                 <span>In real estate</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="font-semibold text-white">Top 1%</span>
-                <span>Las Vegas REALTOR®</span>
+                <span className="font-semibold text-white">ZIP 89144</span>
+                <span>GBP · Center Crossing Rd</span>
               </div>
               <a
                 href={OFFICE_NAP.reviewsUrl}
@@ -239,6 +215,34 @@ export default async function Home() {
         </section>
 
         <section className="bg-white py-12 md:py-16">
+          <div className="container mx-auto max-w-4xl px-4">
+            <div className="mb-8 text-center">
+              <h2 className="mb-3 text-2xl font-bold text-slate-900 md:text-3xl">
+                Quick answers for Centennial Hills buyers
+              </h2>
+              <p className="text-pretty text-slate-600">
+                Answer-first notes for this domain—confirm every ZIP on the
+                listing.
+              </p>
+            </div>
+            <div className="grid gap-5 md:grid-cols-2">
+              <AeoLeadAnswer
+                question="Is Centennial Hills the same as ZIP 89144?"
+                answer="This practice’s verified Google Business Profile sits at 1490 Center Crossing Rd in ZIP 89144 under Centennial Hills Real Estate | Homes by Dr. Jan Duffy. Centennial Hills listing inventory often clusters in 89149, 89131, and 89143—confirm the street ZIP before you tour."
+                nextStepHref="/neighborhoods/centennial-hills"
+                nextStepLabel="Open the Centennial Hills guide"
+              />
+              <AeoLeadAnswer
+                question="What is nearby that is not a Sun City golf campus?"
+                answer="From Center Crossing Rd, everyday errands lean on Downtown Summerlin and Boca Park retail pads. Northwest buyers also use Centennial Town Center and Centennial Hills Park. Those are open retail and public park access—not Del Webb golf or rec-campus memberships."
+                nextStepHref="/neighborhoods/89144"
+                nextStepLabel="See the 89144 ZIP page"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white py-12 md:py-16">
           <div className="container mx-auto px-4">
             <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 md:flex-row md:items-center">
               <AgentPhoto variant="card" className="shrink-0" />
@@ -250,7 +254,8 @@ export default async function Home() {
                   Dr. Jan Duffy
                 </h2>
                 <p className="mb-4 text-pretty text-lg text-slate-600">
-                  Dr. Jan Duffy, REALTOR®, in real estate since 1983.{" "}
+                  Dr. Jan Duffy, REALTOR® — Centennial Hills Real Estate | Homes
+                  by Dr. Jan Duffy. In real estate since 1983.{" "}
                   <a href={CTA_TEL} className={TEXT_LINK_CLASS}>
                     Call {CTA_PHONE}
                   </a>{" "}
@@ -258,8 +263,8 @@ export default async function Home() {
                   <a href={AGENT_EMAIL_MAILTO} className={TEXT_LINK_CLASS}>
                     email {AGENT_EMAIL}
                   </a>{" "}
-                  for Centennial Hills, Summerlin (89138), Henderson, and 55+
-                  campuses such as Siena.
+                  for live MLS near Center Crossing Rd and the Centennial Hills
+                  corridor.
                 </p>
                 <div className="flex flex-col flex-wrap justify-center gap-3 sm:flex-row md:justify-start">
                   <a
@@ -348,12 +353,14 @@ export default async function Home() {
           <div className="container mx-auto max-w-3xl px-4">
             <GuideLeadForm
               source="homepage-mid"
-              heading="Ask about a Las Vegas address"
+              heading="Ask about a Centennial Hills address"
               formType="property-search"
               className="mb-0"
             />
           </div>
         </section>
+
+        <HyperlocalProofSection />
 
         <section className="bg-slate-900 py-16 text-white">
           <div className="container mx-auto px-4">
@@ -365,7 +372,8 @@ export default async function Home() {
                 Neighborhood listing median{" "}
                 {formatUsd(LISTING_MEDIANS_USD.centennialHills)} as of{" "}
                 {MARKET_SNAPSHOT_AS_OF} ({MARKET_SNAPSHOT_SOURCE}). Days on
-                market and inventory move weekly — ask for a live pull.
+                market and inventory move weekly — ask for a live pull. Medians
+                are not a CMA for a specific street.
               </p>
             </div>
             <div className="mx-auto grid max-w-4xl grid-cols-2 gap-8 md:grid-cols-4">
@@ -382,13 +390,13 @@ export default async function Home() {
                 },
                 {
                   value: "89149",
-                  label: "Core ZIP",
+                  label: "Common listing ZIP",
                   sub: "Also 89131 / 89143",
                 },
                 {
-                  value: "Not 89144",
-                  label: "That's Summerlin",
-                  sub: "See ZIP page",
+                  value: "89144",
+                  label: "GBP pin ZIP",
+                  sub: "Center Crossing Rd",
                 },
               ].map(({ value, label, sub }) => (
                 <div key={label} className="text-center">

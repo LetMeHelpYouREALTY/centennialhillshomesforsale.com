@@ -95,25 +95,26 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
   "centennialhillshomesforsale.com": {
     domain: "centennialhillshomesforsale.com",
     neighborhood: "Centennial Hills",
-    tagline: "Centennial Hills Homes for Sale",
+    tagline: "Centennial Hills Real Estate | Homes by Dr. Jan Duffy",
     description:
-      "Centennial Hills homes for sale in northwest Las Vegas (89149, 89131, 89143). Current listings with Dr. Jan Duffy. Call (702) 222-1964 or email homes@heyberkshire.com.",
+      "Centennial Hills Real Estate | Homes by Dr. Jan Duffy — verified GBP at 1490 Center Crossing Rd, Las Vegas, NV 89144. Live MLS with Dr. Jan Duffy. Call (702) 222-1964 or email homes@heyberkshire.com.",
     heroHeadline: "Centennial Hills Homes for Sale",
     heroSubheadline:
-      "Northwest Las Vegas listings near Centennial Hills Park and Town Center — 89149, not 89144.",
+      "Centennial Hills Real Estate with Dr. Jan Duffy — Center Crossing Rd GBP (89144) and northwest listing ZIPs near Centennial Hills Park and Town Center.",
     keywords: [
       "centennial hills real estate",
       "centennial hills las vegas real estate",
       "homes for sale in centennial hills nv",
       "centennial hills homes for sale",
       "centennial hills town center nv real estate",
+      "89144 las vegas real estate",
     ],
     pageType: "community",
     realscoutAgentId: REALSCOUT_AGENT_ID,
-    ctaBadge: "Centennial Hills listings",
+    ctaBadge: "Centennial Hills Real Estate",
     ctaHeadline: "See Centennial Hills homes this week",
     ctaSubheadline:
-      "I will send live 89149 / 89131 / 89143 matches — call (702) 222-1964 or email homes@heyberkshire.com.",
+      "I will send live Centennial Hills matches — call (702) 222-1964 or email homes@heyberkshire.com.",
   },
   "drjanduffyreviews.com": {
     domain: "drjanduffyreviews.com",
@@ -555,7 +556,7 @@ export const DOMAIN_CONFIGS: Record<string, DomainConfig> = {
       "Sun City Summerlin 55+ community homes for sale. Confirm HOA and occupancy with Dr. Jan Duffy.",
     heroHeadline: "Sun City Summerlin Homes for Sale",
     heroSubheadline:
-      "Sun City Summerlin 55+ campus with 3 golf courses and 4 rec centers. Confirm HOA and occupancy on resale docs.",
+      "Sun City Summerlin 55+ Del Webb campus. Confirm golf, rec access, HOA, and occupancy on the current resale packet—not a fixed amenity count.",
     keywords: [
       "Sun City Summerlin homes",
       "Sun City Summerlin 55 plus",

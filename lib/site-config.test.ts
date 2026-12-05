@@ -4,6 +4,7 @@ import {
   expertQuotes,
   neighborhoods,
   services,
+  siteConfig,
   valuePropositions,
 } from "./site-config";
 import { defaultFaqs } from "./default-faqs";
@@ -41,5 +42,20 @@ describe("site copy does not sell ranking slogans", () => {
     );
     expect(JSON.stringify(commonFAQs)).toContain("My practice spans");
     expect(JSON.stringify(commonFAQs)).not.toMatch(/Her practice spans/);
+  });
+});
+
+describe("hyperlocal uniqueness for Centennial Hills", () => {
+  it("ships ≥5 Centennial Hills / 89144 proofs (not Sun City golf copy)", () => {
+    expect(siteConfig.hyperlocal.primaryEntity).toBe("Centennial Hills");
+    expect(siteConfig.hyperlocal.primaryZip).toBe("89144");
+    expect(siteConfig.hyperlocal.uniqueProofs.length).toBeGreaterThanOrEqual(5);
+    expect(siteConfig.gbpAddress.full).toContain("1490 Center Crossing Rd");
+    expect(siteConfig.name).toContain("Centennial Hills Real Estate");
+    const proofs = JSON.stringify(siteConfig.hyperlocal.uniqueProofs);
+    expect(proofs).toMatch(/Center Crossing/i);
+    expect(proofs).toMatch(/Centennial Town Center|Centennial Hills Park/i);
+    expect(proofs).not.toMatch(/Mountain Shadows|Highland Falls|Eagle Crest/i);
+    expect(proofs).not.toMatch(/702-500-1942|7025001942/);
   });
 });

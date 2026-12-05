@@ -284,7 +284,7 @@ export default function ContactPage() {
                 <p className="text-sm text-slate-700">
                   <strong>Dr. Jan Duffy, REALTOR®</strong>
                   <br />
-                  Top 1% Las Vegas REALTOR® · In real estate since 1983
+                  Centennial Hills Real Estate · In real estate since 1983
                 </p>
               </div>
             </div>

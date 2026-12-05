@@ -1,25 +1,133 @@
-// Site Configuration - HeyBerkshire.com
-// Berkshire Hathaway HomeServices Nevada Properties
+// Site Configuration — Centennial Hills Real Estate | Homes by Dr. Jan Duffy
+// GBP NAP must match: 1490 Center Crossing Rd, Las Vegas, NV 89144
 
 import {
   formatUsd,
   LISTING_MEDIANS_USD,
   MARKET_SNAPSHOT_AS_OF,
 } from "./market-snapshots";
+import { CTA_PHONE, AGENT_EMAIL } from "./contact";
+
+type HyperlocalProof = { label: string; detail: string };
+
+type HyperlocalConfig = {
+  primaryEntity: string;
+  primaryZip: string;
+  niche: string;
+  domainPurpose: string;
+  uniqueProofs: HyperlocalProof[];
+};
+
+const defaultHyperlocal: HyperlocalConfig = {
+  primaryEntity: "Centennial Hills",
+  primaryZip: "89144",
+  niche: "Northwest Las Vegas Centennial Hills real estate",
+  domainPurpose:
+    "Buyer and seller representation for Centennial Hills Real Estate | Homes by Dr. Jan Duffy—GBP at 1490 Center Crossing Rd, Las Vegas, NV 89144—not a Sun City Summerlin or generic valley clone.",
+  uniqueProofs: [
+    {
+      label: "Verified GBP on Center Crossing Rd",
+      detail:
+        "Google Business Profile name Centennial Hills Real Estate | Homes by Dr. Jan Duffy is Verified at 1490 Center Crossing Rd, Las Vegas, NV 89144 (business.google.com n/6083910225692755965).",
+    },
+    {
+      label: "Center Crossing retail loop—not a Del Webb campus",
+      detail:
+        "Everyday trips from this pin lean on Downtown Summerlin and Boca Park pads near Center Crossing Rd. That is open retail, not Sun City Summerlin golf or rec campuses.",
+    },
+    {
+      label: "Northwest listing ZIPs vs 89144 GBP pin",
+      detail:
+        "Centennial Hills inventory commonly lists in 89149, 89131, and 89143. This practice’s Google pin sits in ZIP 89144 on Center Crossing Rd—confirm the street ZIP on every MLS sheet.",
+    },
+    {
+      label: "Centennial Town Center + Centennial Hills Park",
+      detail:
+        "Northwest buyers name Centennial Town Center (Target, Costco, Home Depot pads) and Centennial Hills Park for daily use—public park and retail access, not a private golf-membership pitch.",
+    },
+    {
+      label: "Dr. Jan Duffy on this domain",
+      detail: `Homes by Dr. Jan Duffy on centennialhillshomesforsale.com—call ${CTA_PHONE} or email ${AGENT_EMAIL}. Brokerage name and license appear in the footer only.`,
+    },
+  ],
+};
+
+function parseHyperlocalEnvJson(
+  raw: string | undefined,
+): Partial<HyperlocalConfig> | null {
+  if (!raw?.trim()) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<HyperlocalConfig>;
+    if (parsed.uniqueProofs && !Array.isArray(parsed.uniqueProofs)) {
+      return { ...parsed, uniqueProofs: undefined };
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function resolveHyperlocalConfig(): HyperlocalConfig {
+  const fromJson = parseHyperlocalEnvJson(
+    process.env.NEXT_PUBLIC_HYPERLOCAL_CONFIG,
+  );
+  return {
+    primaryEntity:
+      process.env.NEXT_PUBLIC_HYPERLOCAL_PRIMARY_ENTITY?.trim() ||
+      fromJson?.primaryEntity ||
+      defaultHyperlocal.primaryEntity,
+    primaryZip:
+      process.env.NEXT_PUBLIC_HYPERLOCAL_PRIMARY_ZIP?.trim() ||
+      fromJson?.primaryZip ||
+      defaultHyperlocal.primaryZip,
+    niche:
+      process.env.NEXT_PUBLIC_HYPERLOCAL_NICHE?.trim() ||
+      fromJson?.niche ||
+      defaultHyperlocal.niche,
+    domainPurpose: fromJson?.domainPurpose || defaultHyperlocal.domainPurpose,
+    uniqueProofs: fromJson?.uniqueProofs?.length
+      ? fromJson.uniqueProofs
+      : defaultHyperlocal.uniqueProofs,
+  };
+}
 
 export const siteConfig = {
-  name: "HeyBerkshire",
-  fullName: "Berkshire Hathaway HomeServices Nevada Properties",
-  tagline: "Private Client Real Estate Advisory",
-  /** Full brand line for titles and OG: Berkshire Hathaway HomeServices Nevada Properties | Private Client Real Estate Advisory */
-  brandLine:
-    "Berkshire Hathaway HomeServices Nevada Properties | Private Client Real Estate Advisory",
-  brandName: "Berkshire Hathaway HomeServices",
-  shortName: "BHHS",
-  url: "https://heyberkshire.com",
-  description:
-    "Las Vegas and Henderson real estate with Dr. Jan Duffy, Berkshire Hathaway HomeServices Nevada Properties. Buy, sell, or request a CMA. Call (702) 222-1964 or email homes@heyberkshire.com.",
+  name: "Centennial Hills Real Estate | Homes by Dr. Jan Duffy",
+  fullName: "Centennial Hills Real Estate | Homes by Dr. Jan Duffy",
+  tagline: "Centennial Hills homes with Dr. Jan Duffy",
+  /** Full brand line for titles and OG — matches verified GBP name */
+  brandLine: "Centennial Hills Real Estate | Homes by Dr. Jan Duffy",
+  brandName: "Centennial Hills Real Estate",
+  shortName: "Centennial Hills Real Estate",
+  gbpShortName: "Centennial Hills Real Estate",
+  domain:
+    process.env.NEXT_PUBLIC_SITE_DOMAIN?.trim() ||
+    "centennialhillshomesforsale.com",
+  url: "https://www.centennialhillshomesforsale.com",
+  description: `Centennial Hills Real Estate | Homes by Dr. Jan Duffy — northwest Las Vegas homes near Center Crossing Rd (ZIP 89144 GBP) and Centennial Hills listing ZIPs. Call ${CTA_PHONE} or email ${AGENT_EMAIL}.`,
+  /** Verified GBP street — brokerage disclosure stays footer-only */
+  gbpAddress: {
+    street: "1490 Center Crossing Rd",
+    city: "Las Vegas",
+    state: "NV",
+    zip: "89144",
+    full: "1490 Center Crossing Rd, Las Vegas, NV 89144",
+  },
+  gbpGeo: {
+    latitude: 36.1618,
+    longitude: -115.2875,
+  },
+  gbpCid: "6083910225692755965",
+  gbpFid: "50453172501295519",
+  /**
+   * Domain-native identity for hyperlocal uniqueness.
+   * Override via Vercel env: NEXT_PUBLIC_HYPERLOCAL_* / NEXT_PUBLIC_HYPERLOCAL_CONFIG.
+   * Proofs must be WRONG on other Duffy domains—do not copy wholesale.
+   */
+  hyperlocal: resolveHyperlocalConfig(),
 };
+
+export type { HyperlocalConfig, HyperlocalProof };
 
 export const agentInfo = {
   name: "Dr. Jan Duffy",

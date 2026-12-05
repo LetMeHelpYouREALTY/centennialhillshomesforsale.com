@@ -1,20 +1,6 @@
-import SchemaScript from "@/components/SchemaScript";
-import {
-  combineSchemas,
-  generateOrganizationSchema,
-  generateRealEstateAgentSchema,
-  generateWebSiteSchema,
-} from "@/lib/schema";
+import SchemaMarkup from "@/components/SchemaMarkup";
 
+/** Sitewide entity @graph — Centennial Hills GBP NAP. */
 export function SiteJsonLd() {
-  return (
-    <SchemaScript
-      id="site-jsonld"
-      schema={combineSchemas(
-        generateOrganizationSchema(),
-        generateRealEstateAgentSchema(),
-        generateWebSiteSchema(),
-      )}
-    />
-  );
+  return <SchemaMarkup />;
 }

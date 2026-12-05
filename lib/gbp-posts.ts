@@ -77,7 +77,7 @@ Call (702) 222-1964 or email homes@heyberkshire.com for a California equity comp
     title: "55+ Active Adult Communities in Las Vegas - Your Options",
     content: `Looking for 55+ living in the Las Vegas Valley? Campuses I tour by HOPA packet:
 
-🏌️ Sun City Summerlin - Del Webb 55+ in ZIP 89134 (7,700+ homes, 3 golf courses)
+🏌️ Sun City Summerlin - Del Webb 55+ in ZIP 89134 (confirm golf/rec access on the HOA packet)
 🏡 Siena - Guard-gated Summerlin South 89135 (golf club vs HOA on the docs)
 🌄 Sun City Anthem - Henderson location with mountain views
 🌊 Del Webb Lake Las Vegas - Resort-style lakefront living

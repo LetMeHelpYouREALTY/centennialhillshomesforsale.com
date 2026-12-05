@@ -103,8 +103,8 @@ export default function HeroSection() {
             <span>In real estate</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="font-semibold">Top 1%</span>
-            <span>Las Vegas REALTOR®</span>
+            <span className="font-semibold">Centennial Hills</span>
+            <span>REALTOR® · Dr. Jan Duffy</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="font-semibold">Google</span>

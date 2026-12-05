@@ -203,7 +203,7 @@ export default function AboutPage() {
           {/* Hero Section */}
           <div className="max-w-4xl mx-auto text-center mb-16">
             <div className="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-                            Top 1% Las Vegas REALTOR®
+              Centennial Hills Real Estate · Dr. Jan Duffy
             </div>
             <h1 className="mb-6 text-balance text-4xl font-bold text-slate-900 md:text-5xl lg:text-6xl">
               Dr. Jan Duffy, Las Vegas REALTOR®
@@ -357,17 +357,19 @@ export default function AboutPage() {
                   </div>
                                     <div className="bg-blue-50 rounded-lg p-6 text-center">
                     <div className="text-3xl font-bold text-blue-600 mb-1">
-                      Top 1%
+                      89144
                     </div>
                     <div className="text-sm text-slate-600">
-                      Las Vegas REALTOR®
+                      GBP · Center Crossing Rd
                     </div>
                   </div>
                   <div className="bg-blue-50 rounded-lg p-6 text-center">
                     <div className="text-3xl font-bold text-blue-600 mb-1">
-                      500+
+                      Live MLS
                     </div>
-                    <div className="text-sm text-slate-600">Transactions</div>
+                    <div className="text-sm text-slate-600">
+                      Centennial Hills comps
+                    </div>
                   </div>
                   <div className="bg-blue-50 rounded-lg p-6 text-center">
                     <div className="text-3xl font-bold text-blue-600 mb-1">
