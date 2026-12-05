@@ -1,0 +1,14 @@
+---
+description: This repo is not Centennial production. Resolve Vercel by custom domain; never create a duplicate project.
+alwaysApply: true
+---
+
+# STOP — wrong repo for Centennial production
+
+Live site `www.centennialhillshomesforsale.com` is deployed from:
+
+- GitHub: `LetMeHelpYouREALTY/centennialshillshomes.com`
+- Vercel: `centennialshillshomes.com` (`prj_TLwp1GexGoCXJHUhc0HdMk4WyOrM`)
+- Phone: `(702) 903-1952`
+
+**Never** `create_project` / `create_git_project` from this repository. Domain ownership wins over repo slug spelling.
